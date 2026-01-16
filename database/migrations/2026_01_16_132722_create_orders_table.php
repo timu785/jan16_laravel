@@ -12,9 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('orders', function (Blueprint $table) {
-            $table->id();
+            $table->primary(['order_number', 'product_id']);
+            $table->integer('order_number');
+            $table->foreignId('product_id')->constrained('products');
+            $table->integer('quantity');
+            $table->date('date'); 
             $table->timestamps();
+            
         });
+
     }
 
     /**

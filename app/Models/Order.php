@@ -7,9 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
-    /** @use HasFactory<\Database\Factories\OrderFactory> */
     use HasFactory;
-
+       
     protected $fillable = [
         'order_number',
         'product_id',
@@ -20,8 +19,11 @@ class Order extends Model
     {
         $query
             ->where('product_id', '=', $this->getAttribute('product_id'))
-            ->where('order_number', '=', $this->getAttribute('order_number'))
+            ->where('order_number', '=', $this->getAttribute('order_number'));
             
+
+
         return $query;
     }
+
 }

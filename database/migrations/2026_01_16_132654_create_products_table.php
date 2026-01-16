@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Product;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -12,13 +13,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
+           
             $table->id();
             $table->string('name');
             $table->integer('price');
             $table->timestamps();
         });
+        Product::create([ 'name' => 'csavar', 
+        'price' => 100]);
+        Product::create([ 'name' => 'ásó', 
+        'price' => 2345]);
     }
-
+    
     /**
      * Reverse the migrations.
      */
